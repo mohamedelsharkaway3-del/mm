@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="إيجبت دودو تراڤيل — أفضل شركة سياحة للعمرة والحج في مصر">
+<title>🕌 إيجبت دودو تراڤيل | Egypt Dodo Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --gold:#c9a227;--gold2:#e8c84a;--gold-light:rgba(201,162,39,0.15);
+  --navy:#07091a;--navy2:#0d1230;--navy3:#131a3a;
+  --white:#ffffff;--off-white:#f5f0e8;
+  --text:#e8e0d0;--text-sec:#a09070;--text-muted:#5a5040;
+  --green:#25d366;--red:#e74c3c;
+  --grad:linear-gradient(135deg,#c9a227,#e8c84a,#c9a227);
+  --grad-dark:linear-gradient(135deg,#07091a,#0d1230,#131a3a);
+  --shadow:0 20px 60px rgba(0,0,0,0.5);
+  --radius:16px;--radius-sm:10px;
+  --font:'Cairo',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);background:var(--navy);color:var(--text);overflow-x:hidden;line-height:1.7}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;border-radius:var(--radius-sm)}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ═══ BACKGROUND ═══ */
+.bg-layer{position:fixed;inset:0;z-index:-2;background:var(--navy)}
+.bg-mesh{position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 20% 20%,rgba(201,162,39,0.08) 0%,transparent 50%),
+             radial-gradient(ellipse at 80% 80%,rgba(201,162,39,0.06) 0%,transparent 50%),
+             radial-gradient(ellipse at 50% 50%,rgba(13,18,48,0.9) 0%,transparent 100%)}
+.stars-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) infinite alternate}
+@keyframes twinkle{0%{opacity:0.1;transform:scale(0.8)}100%{opacity:0.8;transform:scale(1.2)}}
+
+/* ═══ HEADER ═══ */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(7,9,26,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,162,39,0.15);
+  transition:all 0.3s}
+header.scrolled{height:60px;background:rgba(7,9,26,0.97)}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo-icon{width:42px;height:42px;background:var(--grad);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;overflow:hidden}
+.logo-icon img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.logo-upload-area{border:2px dashed rgba(201,162,39,0.4);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:all 0.2s;background:rgba(201,162,39,0.03)}
+.logo-upload-area:hover{border-color:var(--gold);background:var(--gold-light)}
+.logo-preview-wrap{display:flex;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap}
+.logo-preview-box{width:52px;height:52px;border-radius:12px;overflow:hidden;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid rgba(201,162,39,0.3);flex-shrink:0}
+.logo-preview-box img{width:100%;height:100%;object-fit:cover}
+.logo-preview-info{font-size:0.82rem;color:var(--text-sec);line-height:1.6}
+.logo-text{line-height:1.2}
+.logo-text strong{font-size:1.05rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.logo-text span{font-size:0.7rem;color:var(--text-sec);letter-spacing:1px}
+nav ul{display:flex;list-style:none;gap:6px}
+nav ul li a{padding:8px 14px;border-radius:8px;font-size:0.88rem;font-weight:600;color:var(--text-sec);transition:all 0.2s;white-space:nowrap}
+nav ul li a:hover{color:var(--gold);background:var(--gold-light)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn-wa{display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:9px 18px;border-radius:10px;font-size:0.85rem;font-weight:700;transition:all 0.2s}
+.btn-wa:hover{background:#1ea952;transform:translateY(-1px)}
+.menu-btn{background:none;border:1px solid rgba(201,162,39,0.3);color:var(--gold);width:38px;height:38px;border-radius:8px;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:1rem;transition:all 0.2s}
+.menu-btn:hover{background:var(--gold-light)}
+
+/* ═══ MOBILE NAV ═══ */
+.mobile-nav{position:fixed;top:70px;left:0;right:0;z-index:999;background:rgba(7,9,26,0.98);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,162,39,0.15);padding:20px 5%;display:none;flex-direction:column;gap:4px;transform:translateY(-20px);opacity:0;transition:all 0.3s}
+.mobile-nav.open{display:flex;transform:translateY(0);opacity:1}
+.mobile-nav a{padding:12px 16px;border-radius:10px;color:var(--text);font-weight:600;transition:all 0.2s;display:flex;align-items:center;gap:10px}
+.mobile-nav a:hover{background:var(--gold-light);color:var(--gold)}
+.mobile-nav a i{width:20px;color:var(--gold)}
+
+/* ═══ BUTTONS ═══ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;font-family:var(--font);font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.3s;border:none;text-decoration:none;white-space:nowrap}
+.btn-gold{background:var(--grad);color:var(--navy);box-shadow:0 4px 20px rgba(201,162,39,0.4)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,162,39,0.6)}
+.btn-outline{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn-outline:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,0.08);color:var(--text);border:1px solid rgba(255,255,255,0.1)}
+.btn-ghost:hover{background:rgba(255,255,255,0.15)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#1ea952;transform:translateY(-2px)}
+.btn-sm{padding:8px 18px;font-size:0.85rem}
+.btn-block{width:100%;justify-content:center}
+
+/* ═══ SECTIONS ═══ */
+section{padding:90px 5%}
+.section-header{text-align:center;margin-bottom:60px}
+.section-tag{display:inline-flex;align-items:center;gap:8px;background:var(--gold-light);border:1px solid rgba(201,162,39,0.3);padding:6px 16px;border-radius:50px;font-size:0.8rem;color:var(--gold);font-weight:700;margin-bottom:16px;letter-spacing:1px}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.2;margin-bottom:16px}
+.section-sub{color:var(--text-sec);font-size:1rem;max-width:600px;margin:0 auto;line-height:1.8}
+.ornament{color:var(--gold);opacity:0.5;font-size:1.2rem;letter-spacing:8px;margin:12px 0}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 5% 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,162,39,0.12) 0%,transparent 60%)}
+.hero-pattern{position:absolute;inset:0;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a227' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{position:relative;z-index:1;max-width:820px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(201,162,39,0.1);border:1px solid rgba(201,162,39,0.4);padding:8px 20px;border-radius:50px;font-size:0.85rem;color:var(--gold);margin-bottom:28px;animation:fadeInDown 0.8s ease}
+.hero-badge i{font-size:0.7rem}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.15;margin-bottom:20px;animation:fadeInUp 0.8s 0.2s both}
+.hero p{font-size:1.1rem;color:var(--text-sec);margin-bottom:36px;line-height:1.9;animation:fadeInUp 0.8s 0.4s both}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 0.8s 0.6s both}
+.hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);text-align:center;color:var(--text-muted);font-size:0.8rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ═══ COUNTDOWN ═══ */
+.countdown-bar{background:linear-gradient(135deg,rgba(201,162,39,0.1),rgba(201,162,39,0.05));border-top:1px solid rgba(201,162,39,0.2);border-bottom:1px solid rgba(201,162,39,0.2);padding:20px 5%;text-align:center}
+.countdown-inner{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap}
+.countdown-label{color:var(--gold);font-weight:700;font-size:0.9rem}
+.countdown-units{display:flex;gap:16px}
+.cd-unit{background:rgba(201,162,39,0.1);border:1px solid rgba(201,162,39,0.3);border-radius:12px;padding:12px 20px;min-width:70px;text-align:center}
+.cd-num{font-size:1.8rem;font-weight:900;color:var(--gold);line-height:1;display:block}
+.cd-lbl{font-size:0.7rem;color:var(--text-sec);margin-top:4px;display:block}
+
+/* ═══ STATS ═══ */
+.stats{padding:60px 5%;background:rgba(201,162,39,0.03);border-top:1px solid rgba(201,162,39,0.1);border-bottom:1px solid rgba(201,162,39,0.1)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.stat-card{text-align:center;padding:28px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(201,162,39,0.1);border-radius:var(--radius);transition:all 0.3s;cursor:default}
+.stat-card:hover{background:var(--gold-light);border-color:rgba(201,162,39,0.4);transform:translateY(-4px)}
+.stat-icon{font-size:2rem;display:block;margin-bottom:10px}
+.stat-number{font-size:2.2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;line-height:1}
+.stat-label{color:var(--text-sec);font-size:0.85rem;margin-top:6px;display:block}
+
+/* ═══ PACKAGES ═══ */
+.packages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;max-width:1200px;margin:0 auto}
+.pkg-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px 24px;transition:all 0.3s;position:relative;overflow:hidden}
+.pkg-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);opacity:0;transition:opacity 0.3s}
+.pkg-card:hover{transform:translateY(-8px);border-color:rgba(201,162,39,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.pkg-card:hover::before{opacity:1}
+.pkg-card.featured{border-color:rgba(201,162,39,0.4);background:linear-gradient(135deg,rgba(201,162,39,0.08),rgba(201,162,39,0.02))}
+.pkg-card.featured::before{opacity:1}
+.pkg-badge{position:absolute;top:16px;left:16px;background:var(--grad);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:700}
+.pkg-icon{font-size:2.5rem;display:block;margin-bottom:16px}
+.pkg-name{font-size:1.3rem;font-weight:900;margin-bottom:8px}
+.pkg-stars{color:var(--gold);font-size:0.9rem;margin-bottom:16px;letter-spacing:2px}
+.pkg-price{font-size:2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:24px}
+.pkg-price span{font-size:1rem;font-weight:400;color:var(--text-sec);-webkit-text-fill-color:var(--text-sec)}
+.pkg-features{list-style:none;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.pkg-features li{display:flex;align-items:center;gap:10px;color:var(--text-sec);font-size:0.88rem}
+.pkg-features li i{color:var(--gold);width:16px;flex-shrink:0}
+.pkg-actions{display:flex;flex-direction:column;gap:10px}
+
+/* ═══ WHY US ═══ */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.why-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:28px;transition:all 0.3s;text-align:center}
+.why-card:hover{border-color:rgba(201,162,39,0.3);transform:translateY(-4px);background:var(--gold-light)}
+.why-icon{width:64px;height:64px;background:var(--gold-light);border:1px solid rgba(201,162,39,0.3);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 16px}
+.why-card h3{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+.why-card p{color:var(--text-sec);font-size:0.88rem;line-height:1.7}
+
+/* ═══ BOOKING ═══ */
+.booking-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;max-width:1100px;margin:0 auto;align-items:start}
+@media(max-width:900px){.booking-wrap{grid-template-columns:1fr}}
+.booking-info-box{position:sticky;top:90px}
+.booking-info-box h2{font-size:1.8rem;font-weight:900;margin-bottom:16px}
+.booking-info-box p{color:var(--text-sec);line-height:1.9;margin-bottom:28px}
+.perk-list{display:flex;flex-direction:column;gap:16px}
+.perk-item{display:flex;align-items:flex-start;gap:14px;padding:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px}
+.perk-icon{font-size:1.5rem;flex-shrink:0;width:44px;height:44px;background:var(--gold-light);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.perk-item strong{display:block;margin-bottom:4px}
+.perk-item p{color:var(--text-sec);font-size:0.85rem;margin:0}
+.form-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:36px}
+.form-box h3{font-size:1.3rem;font-weight:800;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:0.85rem;font-weight:700;color:var(--text-sec);margin-bottom:8px}
+.form-group label span{color:var(--gold)}
+.form-input,.form-select,.form-textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:12px 16px;color:var(--text);font-family:var(--font);font-size:0.9rem;transition:all 0.2s;outline:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);background:rgba(201,162,39,0.05);box-shadow:0 0 0 3px rgba(201,162,39,0.1)}
+.form-select option{background:var(--navy2)}
+.form-textarea{resize:vertical;min-height:100px}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-muted)}
+.alert{padding:12px 16px;border-radius:10px;margin-bottom:16px;display:none;font-size:0.9rem;font-weight:600}
+.alert.success{background:rgba(39,174,96,0.15);border:1px solid rgba(39,174,96,0.4);color:#2ecc71;display:block}
+.alert.error{background:rgba(231,76,60,0.15);border:1px solid rgba(231,76,60,0.4);color:#e74c3c;display:block}
+.form-footer{text-align:center;color:var(--text-muted);font-size:0.82rem;margin-top:12px}
+.form-footer i{color:var(--gold)}
+
+/* ═══ CALCULATOR ═══ */
+.calc-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:36px;max-width:700px;margin:0 auto}
+.calc-result{background:linear-gradient(135deg,rgba(201,162,39,0.1),rgba(201,162,39,0.05));border:1px solid rgba(201,162,39,0.3);border-radius:16px;padding:28px;text-align:center;margin:24px 0}
+.calc-price{font-size:2.5rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.range-wrap{position:relative}
+.range-wrap input[type=range]{width:100%;-webkit-appearance:none;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;outline:none;margin:12px 0;accent-color:var(--gold)}
+.range-val{text-align:center;color:var(--gold);font-weight:700;font-size:1.1rem}
+.calc-actions{display:flex;gap:12px;flex-wrap:wrap}
+.calc-actions .btn{flex:1;justify-content:center}
+
+/* ═══ GALLERY ═══ */
+.gallery-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:36px;max-width:700px;margin:0 auto}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:24px}
+.photo-item{border-radius:12px;overflow:hidden;aspect-ratio:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:var(--text-muted);cursor:pointer;transition:all 0.2s}
+.photo-item:hover{border-color:var(--gold);transform:scale(1.02)}
+.gallery-tip{margin-top:24px;text-align:center;font-size:0.88rem;color:var(--text-sec)}
+
+/* ═══ TESTIMONIALS ═══ */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.testi-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:28px;transition:all 0.3s;position:relative}
+.testi-card:hover{border-color:rgba(201,162,39,0.3);transform:translateY(-4px)}
+.testi-card::before{content:'"';position:absolute;top:-10px;right:20px;font-size:4rem;color:var(--gold);opacity:0.3;font-family:Georgia,serif;line-height:1}
+.stars{color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:14px}
+.testi-text{color:var(--text-sec);line-height:1.8;font-size:0.9rem;margin-bottom:20px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.author-avatar{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--navy);font-size:0.85rem;flex-shrink:0}
+.author-name{font-weight:700;font-size:0.9rem}
+.author-trip{color:var(--text-muted);font-size:0.78rem;margin-top:2px}
+
+/* ═══ FAQ ═══ */
+.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;transition:all 0.3s}
+.faq-item.open{border-color:rgba(201,162,39,0.3);background:rgba(201,162,39,0.04)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;font-weight:700;gap:16px;transition:all 0.2s}
+.faq-q:hover{color:var(--gold)}
+.faq-q i{color:var(--gold);transition:transform 0.3s;flex-shrink:0}
+.faq-item.open .faq-q i{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease;color:var(--text-sec);line-height:1.9;font-size:0.9rem}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a-inner{padding:0 24px 20px}
+
+/* ═══ CONTACT ═══ */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1000px;margin:0 auto}
+.contact-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:24px;text-align:center;transition:all 0.3s;cursor:pointer}
+.contact-card:hover{border-color:rgba(201,162,39,0.4);transform:translateY(-4px);background:var(--gold-light)}
+.cc-icon{font-size:1.8rem;margin-bottom:12px;width:52px;height:52px;background:var(--gold-light);border:1px solid rgba(201,162,39,0.3);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.cc-icon i{font-size:1.3rem;color:var(--gold)}
+.contact-card h3{font-size:0.95rem;font-weight:700;margin-bottom:8px}
+.contact-card .val{font-size:0.9rem;color:var(--text-sec);font-weight:600}
+
+/* ═══ FOOTER ═══ */
+footer{background:rgba(0,0,0,0.4);border-top:1px solid rgba(201,162,39,0.15);padding:60px 5% 0}
+.footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px;margin-bottom:40px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand p{color:var(--text-sec);font-size:0.88rem;line-height:1.8;margin-top:16px}
+.social-links{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.social-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:var(--text-sec);font-size:0.9rem;transition:all 0.2s}
+.social-btn:hover{background:var(--gold-light);border-color:var(--gold);color:var(--gold)}
+.footer-col h3{font-size:0.95rem;font-weight:800;color:var(--gold);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(201,162,39,0.2)}
+.footer-col a{display:flex;align-items:center;gap:8px;color:var(--text-sec);font-size:0.85rem;padding:6px 0;transition:color 0.2s}
+.footer-col a i{color:var(--gold);width:16px;font-size:0.8rem}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding:20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;font-size:0.82rem;color:var(--text-muted)}
+
+/* ═══ TICKER ═══ */
+.ticker-bar{background:linear-gradient(90deg,rgba(201,162,39,0.15),rgba(201,162,39,0.08),rgba(201,162,39,0.15));border-top:1px solid rgba(201,162,39,0.2);padding:10px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:ticker 20s linear infinite;gap:60px}
+.ticker-inner span{color:var(--gold);font-size:0.82rem;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ═══ WHATSAPP FAB ═══ */
+.wa-fab{position:fixed;bottom:28px;left:28px;z-index:990;display:flex;flex-direction:column;align-items:center;gap:8px}
+.wa-fab-btn{width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;font-size:1.5rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.5);transition:all 0.3s;cursor:pointer;animation:pulse-wa 2s infinite}
+@keyframes pulse-wa{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5)}50%{box-shadow:0 4px 30px rgba(37,211,102,0.8),0 0 0 8px rgba(37,211,102,0.1)}}
+.wa-fab-btn:hover{transform:scale(1.1);background:#1ea952}
+.wa-fab-label{background:rgba(7,9,26,0.9);color:var(--text);font-size:0.75rem;padding:4px 10px;border-radius:6px;font-weight:600}
+
+/* ═══ ADMIN PANEL ═══ */
+.admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:9999;display:none;overflow-y:auto}
+.admin-overlay.open{display:block}
+.admin-header{background:rgba(201,162,39,0.1);border-bottom:1px solid rgba(201,162,39,0.3);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;backdrop-filter:blur(20px)}
+.admin-title{font-size:1.1rem;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:10px}
+.admin-close{background:rgba(231,76,60,0.15);border:1px solid rgba(231,76,60,0.4);color:#e74c3c;padding:8px 16px;border-radius:8px;cursor:pointer;font-family:var(--font);font-weight:700;font-size:0.85rem}
+.admin-body{padding:24px;max-width:1000px;margin:0 auto}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:16px}
+.admin-tab{background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--text-sec);padding:8px 18px;border-radius:8px;cursor:pointer;font-family:var(--font);font-weight:600;font-size:0.85rem;transition:all 0.2s}
+.admin-tab.active{background:var(--gold-light);border-color:var(--gold);color:var(--gold)}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.admin-section-title{font-size:1rem;font-weight:800;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.admin-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:24px;margin-bottom:16px}
+.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.admin-row{grid-template-columns:1fr}}
+.admin-input,.admin-select,.admin-textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px 14px;color:var(--text);font-family:var(--font);font-size:0.88rem;outline:none;transition:all 0.2s}
+.admin-input:focus,.admin-select:focus,.admin-textarea:focus{border-color:var(--gold);background:rgba(201,162,39,0.05)}
+.admin-textarea{resize:vertical;min-height:80px}
+.admin-label{display:block;font-size:0.8rem;font-weight:700;color:var(--text-sec);margin-bottom:6px}
+.admin-group{margin-bottom:14px}
+.pkg-admin-item{background:rgba(201,162,39,0.04);border:1px solid rgba(201,162,39,0.2);border-radius:12px;padding:20px;margin-bottom:14px;position:relative}
+.pkg-admin-item .remove-btn{position:absolute;top:12px;left:12px;background:rgba(231,76,60,0.15);border:1px solid rgba(231,76,60,0.3);color:#e74c3c;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center}
+.admin-save-btn{background:var(--grad);color:var(--navy);border:none;padding:12px 28px;border-radius:10px;font-family:var(--font);font-weight:700;font-size:0.9rem;cursor:pointer;margin-top:8px;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px}
+.admin-save-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,162,39,0.4)}
+.admin-add-btn{background:rgba(201,162,39,0.1);border:1px dashed rgba(201,162,39,0.4);color:var(--gold);padding:10px 20px;border-radius:10px;cursor:pointer;font-family:var(--font);font-weight:600;font-size:0.85rem;width:100%;margin-top:8px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.admin-add-btn:hover{background:var(--gold-light)}
+.saved-toast{position:fixed;bottom:30px;right:30px;background:rgba(39,174,96,0.9);color:#fff;padding:12px 24px;border-radius:12px;font-weight:700;font-size:0.9rem;z-index:10000;display:none;align-items:center;gap:8px;backdrop-filter:blur(10px)}
+.saved-toast.show{display:flex;animation:slideIn 0.3s ease}
+@keyframes slideIn{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ═══ LOGIN SCREEN ═══ */
+.login-screen{position:fixed;inset:0;background:rgba(7,9,26,0.97);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.3);border-radius:20px;padding:40px;width:100%;max-width:420px;text-align:center}
+.login-card .logo-icon-big{font-size:3rem;margin-bottom:16px}
+.login-card h2{font-size:1.5rem;font-weight:900;margin-bottom:6px}
+.login-card p{color:var(--text-sec);font-size:0.9rem;margin-bottom:28px}
+.login-error{background:rgba(231,76,60,0.15);border:1px solid rgba(231,76,60,0.4);color:#e74c3c;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:0.85rem;display:none}
+
+/* ═══ LOADING BAR ═══ */
+.loading-bar{position:fixed;top:0;left:0;height:3px;background:var(--grad);z-index:9999;width:0;transition:width 0.4s ease;display:none}
+.loading-bar.active{display:block;animation:loadBar 1.5s ease infinite}
+@keyframes loadBar{0%{width:0;opacity:1}70%{width:80%;opacity:1}100%{width:100%;opacity:0}}
+
+/* ═══ REVEAL ANIMATION ═══ */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:768px){
+  section{padding:70px 4%}
+  nav{display:none}
+  .menu-btn{display:flex}
+  .btn-wa{display:none}
+  .hero h1{font-size:2.2rem}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+  .wa-fab{bottom:20px;left:16px}
+}
+@media(max-width:480px){
+  header{padding:0 4%}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .packages-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+
+/* ═══ STEPS ═══ */
+.steps{display:flex;justify-content:center;gap:0;max-width:800px;margin:0 auto 60px;flex-wrap:wrap}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:120px;position:relative}
+.step-item:not(:last-child)::after{content:'';position:absolute;top:24px;left:calc(50% + 24px);width:calc(100% - 48px);height:2px;background:linear-gradient(90deg,rgba(201,162,39,0.5),rgba(201,162,39,0.1));z-index:0}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--grad);color:var(--navy);font-weight:900;font-size:1rem;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.step-label{font-size:0.8rem;color:var(--text-sec);text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="loading-bar" id="loadingBar"></div>
+<!-- BACKGROUND -->
+<div class="bg-layer"></div>
+<div class="bg-mesh"></div>
+<div class="stars-bg" id="starsBg"></div>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <a href="#home" class="logo">
+    <div class="logo-icon">🕌</div>
+    <div class="logo-text">
+      <strong>إيجبت دودو تراڤيل</strong>
+      <span>EGYPT DODO TRAVEL</span>
+    </div>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#packages">الباقات</a></li>
+      <li><a href="#booking">الحجز</a></li>
+      <li><a href="#calculator">الأسعار</a></li>
+      <li><a href="#gallery">صورك</a></li>
+      <li><a href="#reviews">العملاء</a></li>
+      <li><a href="#faq">الأسئلة</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <a href="#" class="btn-wa" onclick="openWA('أريد الاستفسار عن رحلات العمرة والحج');return false">
+      <i class="fab fa-whatsapp"></i> واتساب
+    </a>
+    <button class="menu-btn" onclick="toggleMenu()" id="menuBtn"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMenu()"><i class="fas fa-home"></i> الرئيسية</a>
+  <a href="#packages" onclick="closeMenu()"><i class="fas fa-suitcase"></i> الباقات والبرامج</a>
+  <a href="#booking" onclick="closeMenu()"><i class="fas fa-calendar-check"></i> احجز الآن</a>
+  <a href="#calculator" onclick="closeMenu()"><i class="fas fa-calculator"></i> احسب التكلفة</a>
+  <a href="#gallery" onclick="closeMenu()"><i class="fas fa-images"></i> صور رحلتك</a>
+  <a href="#reviews" onclick="closeMenu()"><i class="fas fa-star"></i> آراء العملاء</a>
+  <a href="#faq" onclick="closeMenu()"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a>
+  <a href="#contact" onclick="closeMenu()"><i class="fas fa-phone"></i> تواصل معنا</a>
+  <a href="#" onclick="openWA('أريد الاستفسار');closeMenu();return false" style="color:#25d366"><i class="fab fa-whatsapp"></i> واتساب مباشر</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge reveal">
+      <i class="fas fa-star"></i>
+      <span id="heroBadge">أكثر من 5000 حاج ومعتمر وثقوا بنا</span>
+      <i class="fas fa-star"></i>
+    </div>
+    <h1 class="gradient-text" id="heroTitle">رحلتك الروحانية<br>تبدأ من هنا</h1>
+    <p id="heroSub">نقدم لك أفضل باقات العمرة والحج بأسعار تناسب الجميع، مع فريق متخصص يرعى كل تفاصيل رحلتك من الألف إلى الياء</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-gold" style="font-size:1.05rem;padding:15px 38px">
+        <i class="fas fa-calendar-check"></i> احجز رحلتك الآن
+      </a>
+      <a href="#packages" class="btn btn-outline">
+        <i class="fas fa-eye"></i> استعرض الباقات
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>اكتشف المزيد</span><br>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="countdown-bar">
+  <div class="countdown-inner">
+    <span class="countdown-label">⏳ العد التنازلي لموسم الحج 2026</span>
+    <div class="countdown-units">
+      <div class="cd-unit"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">يوم</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">ساعة</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">دقيقة</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">ثانية</span></div>
+    </div>
+    <a href="#packages" class="btn btn-gold btn-sm">احجز مكانك الآن</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card reveal"><span class="stat-icon">👥</span><span class="stat-number counter" data-target="5000" data-suffix="+">0+</span><span class="stat-label">حاج ومعتمر</span></div>
+    <div class="stat-card reveal"><span class="stat-icon">✈️</span><span class="stat-number counter" data-target="200" data-suffix="+">0+</span><span class="stat-label">رحلة ناجحة</span></div>
+    <div class="stat-card reveal"><span class="stat-icon">⭐</span><span class="stat-number counter" data-target="99" data-suffix="%">0%</span><span class="stat-label">نسبة رضا العملاء</span></div>
+    <div class="stat-card reveal"><span class="stat-icon">🏆</span><span class="stat-number counter" data-target="12" data-suffix="">0</span><span class="stat-label">سنة خبرة</span></div>
+    <div class="stat-card reveal"><span class="stat-icon">🕌</span><span class="stat-number counter" data-target="4" data-suffix="">0</span><span class="stat-label">باقات متميزة</span></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header reveal">
+    <div class="section-tag">✦ كيف نعمل</div>
+    <h2 class="section-title gradient-text">رحلتك في 4 خطوات بسيطة</h2>
+    <p class="section-sub">من اللحظة التي تتصل بنا حتى تعود سالماً — نحن معك في كل خطوة</p>
+  </div>
+  <div class="steps reveal">
+    <div class="step-item"><div class="step-num">١</div><span class="step-label">اختار الباقة المناسبة</span></div>
+    <div class="step-item"><div class="step-num">٢</div><span class="step-label">تواصل معنا وأكد الحجز</span></div>
+    <div class="step-item"><div class="step-num">٣</div><span class="step-label">جهز أوراقك وانتظر</span></div>
+    <div class="step-item"><div class="step-num">٤</div><span class="step-label">سافر واستمتع بالرحلة</span></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" style="background:rgba(201,162,39,0.02);border-top:1px solid rgba(201,162,39,0.08);border-bottom:1px solid rgba(201,162,39,0.08)">
+  <div class="section-header">
+    <div class="section-tag reveal">✦ برامجنا وباقاتنا</div>
+    <h2 class="section-title gradient-text reveal">اختر الباقة المناسبة لك</h2>
+    <div class="ornament reveal">✦ ✦ ✦</div>
+    <p class="section-sub reveal">كل برنامج يشمل أفضل الخدمات بأسعار تنافسية وشفافة — لا رسوم مخفية</p>
+  </div>
+  <div class="packages-grid" id="packagesContainer"></div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-header">
+    <div class="section-tag reveal">✦ لماذا نحن</div>
+    <h2 class="section-title gradient-text reveal">لماذا تختار إيجبت دودو تراڤيل؟</h2>
+    <p class="section-sub reveal">أكثر من 12 سنة من الخبرة في تنظيم رحلات العمرة والحج</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-icon">✈️</div><h3>طيران مضمون</h3><p>أفضل خطوط الطيران بأسعار تنافسية ومقاعد مؤكدة مسبقاً</p></div>
+    <div class="why-card reveal"><div class="why-icon">🏨</div><h3>فنادق مختارة بعناية</h3><p>فنادق قريبة من الحرم المشرف في مكة والمدينة المنورة</p></div>
+    <div class="why-card reveal"><div class="why-icon">👮</div><h3>أمان ومتابعة كاملة</h3><p>مرشد متخصص معك من القاهرة حتى العودة إليها</p></div>
+    <div class="why-card reveal"><div class="why-icon">💰</div><h3>أسعار شفافة</h3><p>لا رسوم خفية — كل شيء محدد وواضح من البداية</p></div>
+    <div class="why-card reveal"><div class="why-icon">📞</div><h3>دعم 24/7</h3><p>فريق دعم متاح على مدار الساعة طوال أيام الرحلة</p></div>
+    <div class="why-card reveal"><div class="why-icon">💳</div><h3>تقسيط مريح</h3><p>خطط دفع مرنة تبدأ من 20% مقدم حجز فقط</p></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" style="background:rgba(201,162,39,0.02);border-top:1px solid rgba(201,162,39,0.08)">
+  <div class="section-header">
+    <div class="section-tag reveal">✦ الحجز</div>
+    <h2 class="section-title gradient-text reveal">احجز رحلتك الآن</h2>
+    <p class="section-sub reveal">أرسل طلبك وسنتواصل معك خلال ساعات</p>
+  </div>
+  <div class="booking-wrap">
+    <div class="booking-info-box reveal">
+      <h2 class="gradient-text">رحلة العمر تستحق الاختيار الصحيح</h2>
+      <p>نقدم لك تجربة روحانية لا تُنسى مع الاهتمام بكل تفاصيل رحلتك</p>
+      <div class="perk-list">
+        <div class="perk-item"><div class="perk-icon">✈️</div><div><strong>تذاكر طيران مضمونة</strong><p>أفضل خطوط الطيران بأسعار تنافسية</p></div></div>
+        <div class="perk-item"><div class="perk-icon">🏨</div><div><strong>إقامة فندقية مريحة</strong><p>فنادق قريبة من الحرم المشرف</p></div></div>
+        <div class="perk-item"><div class="perk-icon">🤝</div><div><strong>متابعة شخصية مستمرة</strong><p>مرشدنا معك من مصر حتى العودة</p></div></div>
+        <div class="perk-item"><div class="perk-icon">💰</div><div><strong>أسعار شفافة بلا مفاجآت</strong><p>لا رسوم خفية — كل شيء واضح</p></div></div>
+      </div>
+    </div>
+    <div class="form-box reveal">
+      <h3 class="gradient-text"><i class="fas fa-calendar-check"></i> نموذج الحجز</h3>
+      <div class="alert" id="bookingAlert"></div>
+      <div class="form-row">
+        <div class="form-group"><label>الاسم الكامل <span>*</span></label><input type="text" id="bName" class="form-input" placeholder="أدخل اسمك الكامل"></div>
+        <div class="form-group"><label>رقم الهاتف <span>*</span></label><input type="tel" id="bPhone" class="form-input" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="bEmail" class="form-input" placeholder="your@email.com"></div>
+      <div class="form-group"><label>البرنامج المطلوب <span>*</span></label>
+        <select id="bPackage" class="form-select">
+          <option value="">-- اختر البرنامج --</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>عدد الأفراد</label><input type="number" id="bPeople" class="form-input" min="1" max="20" value="1"></div>
+        <div class="form-group"><label>تاريخ السفر المفضل</label><input type="date" id="bDate" class="form-input"></div>
+      </div>
+      <div class="form-group"><label>ملاحظات أو طلبات خاصة</label><textarea id="bNotes" class="form-textarea" placeholder="أي طلبات إضافية..."></textarea></div>
+      <button class="btn btn-gold btn-block" onclick="submitBooking()" style="padding:14px">
+        <i class="fas fa-paper-plane"></i> إرسال طلب الحجز
+      </button>
+      <div class="form-footer" style="margin-top:12px">
+        <i class="fas fa-lock"></i> بياناتك آمنة — سنتواصل معك خلال 24 ساعة
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="section-header">
+    <div class="section-tag reveal">✦ الأسعار</div>
+    <h2 class="section-title gradient-text reveal">احسب تكلفة رحلتك</h2>
+    <p class="section-sub reveal">اعرف تكلفة رحلتك بدقة — لا رسوم مخفية</p>
+  </div>
+  <div class="calc-box reveal">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="admin-label"><i class="fas fa-suitcase" style="color:var(--gold)"></i> البرنامج</label>
+        <select id="calcPackage" class="form-select" onchange="calcCost()">
+          <option value="8500">✈️ عمرة الاقتصادية</option>
+          <option value="18000">💎 عمرة البريميوم</option>
+          <option value="22000">🌙 عمرة رمضان</option>
+          <option value="45000">🕋 رحلة الحج</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="admin-label"><i class="fas fa-users" style="color:var(--gold)"></i> عدد الأفراد</label>
+        <input type="number" id="calcPeople" class="form-input" min="1" max="50" value="1" oninput="calcCost()">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="admin-label"><i class="fas fa-calendar" style="color:var(--gold)"></i> عدد الأيام: <span id="daysLabel" style="color:var(--gold)">14 يوم</span></label>
+      <div class="range-wrap">
+        <input type="range" id="calcDays" min="7" max="30" value="14" oninput="calcCost();document.getElementById('daysLabel').textContent=this.value+' يوم'">
+      </div>
+    </div>
+    <div class="calc-result">
+      <div style="color:var(--text-sec);margin-bottom:8px;font-size:0.9rem">التكلفة الإجمالية التقريبية</div>
+      <span class="calc-price" id="calcPrice">0 ج.م</span>
+      <div style="color:var(--text-sec);font-size:0.85rem;margin-top:8px" id="calcDetail"></div>
+      <div style="margin-top:12px;font-size:0.8rem;color:var(--text-muted)"><i class="fas fa-info-circle" style="color:var(--gold)"></i> السعر تقريبي — للسعر النهائي تواصل معنا</div>
+    </div>
+    <div class="calc-actions">
+      <a href="#booking" class="btn btn-gold"><i class="fas fa-calendar-check"></i> احجز بهذا السعر</a>
+      <a href="#" onclick="openWA('أريد الاستفسار عن الأسعار');return false" class="btn btn-green"><i class="fab fa-whatsapp"></i> استفسر عبر واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background:rgba(201,162,39,0.02);border-top:1px solid rgba(201,162,39,0.08)">
+  <div class="section-header">
+    <div class="section-tag reveal">✦ معرض الصور</div>
+    <h2 class="section-title gradient-text reveal">صور رحلتك الخاصة</h2>
+    <p class="section-sub reveal">ابحث عن صور رحلتك السابقة برقم هاتفك أو اسمك</p>
+  </div>
+  <div class="gallery-box reveal">
+    <div class="alert" id="photoAlert"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="admin-label"><i class="fas fa-phone" style="color:var(--gold)"></i> رقم الهاتف</label><input type="tel" id="photoPhone" class="form-input" placeholder="01xxxxxxxxx"></div>
+      <div class="form-group"><label class="admin-label"><i class="fas fa-user" style="color:var(--gold)"></i> أو الاسم</label><input type="text" id="photoName" class="form-input" placeholder="اسمك الكامل"></div>
+    </div>
+    <button class="btn btn-gold btn-block" onclick="searchPhotos()"><i class="fas fa-search"></i> البحث عن صوري</button>
+    <div id="photoResults" class="photo-grid"></div>
+    <div class="gallery-tip">
+      <i class="fas fa-info-circle" style="color:var(--gold)"></i>
+      هل تريد إضافة صورك؟ <a href="#" onclick="openWA('أريد رفع صور رحلتي');return false" style="color:var(--gold);font-weight:700">تواصل معنا عبر واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="section-header">
+    <div class="section-tag reveal">✦ آراء العملاء</div>
+    <h2 class="section-title gradient-text reveal">ماذا يقول عملاؤنا</h2>
+    <div class="ornament reveal">✦ ✦ ✦</div>
+    <p class="section-sub reveal">أكثر من 5000 حاج ومعتمر شاركونا رحلاتهم — هذه قصصهم</p>
+  </div>
+  <div class="testimonials-grid" id="testiGrid"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:rgba(201,162,39,0.02);border-top:1px solid rgba(201,162,39,0.08)">
+  <div class="section-header">
+    <div class="section-tag reveal">✦ الأسئلة الشائعة</div>
+    <h2 class="section-title gradient-text reveal">الأسئلة الشائعة</h2>
+    <p class="section-sub reveal">كل ما تريد معرفته قبل رحلتك</p>
+  </div>
+  <div class="faq-list" id="faqList"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag reveal">✦ تواصل معنا</div>
+    <h2 class="section-title gradient-text reveal">نحن هنا لمساعدتك</h2>
+    <p class="section-sub reveal">فريقنا متاح 24 ساعة 7 أيام في الأسبوع</p>
+  </div>
+  <div class="contact-grid" id="contactGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand reveal">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo-icon">🕌</div>
+        <div>
+          <div style="font-size:1.1rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">إيجبت دودو تراڤيل</div>
+          <div style="font-size:0.75rem;color:var(--text-sec)">Egypt Dodo Travel</div>
+        </div>
+      </div>
+      <p>نقدم أفضل خدمات السياحة الدينية من عمرة وحج بأسعار تنافسية وخدمة راقية، موثوقون منذ أكثر من 12 عاماً.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" id="footerWa"><i class="fab fa-whatsapp" style="color:#25d366"></i></a>
+        <a href="#" class="social-btn" id="footerFb"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn" id="footerIg"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn" id="footerYt"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-btn" id="footerTk"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col reveal">
+      <h3>روابط سريعة</h3>
+      <a href="#home"><i class="fas fa-angle-left"></i> الرئيسية</a>
+      <a href="#packages"><i class="fas fa-angle-left"></i> الباقات</a>
+      <a href="#booking"><i class="fas fa-angle-left"></i> احجز الآن</a>
+      <a href="#calculator"><i class="fas fa-angle-left"></i> احسب التكلفة</a>
+      <a href="#gallery"><i class="fas fa-angle-left"></i> صور رحلتك</a>
+    </div>
+    <div class="footer-col reveal">
+      <h3>برامجنا</h3>
+      <a href="#packages"><i class="fas fa-angle-left"></i> عمرة الاقتصادية</a>
+      <a href="#packages"><i class="fas fa-angle-left"></i> عمرة البريميوم</a>
+      <a href="#packages"><i class="fas fa-angle-left"></i> عمرة رمضان</a>
+      <a href="#packages"><i class="fas fa-angle-left"></i> رحلة الحج</a>
+    </div>
+    <div class="footer-col reveal" id="footerContact">
+      <h3>تواصل معنا</h3>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 إيجبت دودو تراڤيل — جميع الحقوق محفوظة</span>
+    <span>صُنع بـ <span style="color:var(--gold)">❤</span> في مصر &nbsp;|&nbsp; <a href="#" onclick="openAdminLogin();return false" style="color:var(--text-muted);font-size:0.8rem"><i class="fas fa-lock"></i> لوحة الإدارة</a></span>
+  </div>
+</footer>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- WA FAB -->
+<div class="wa-fab">
+  <a href="#" onclick="openWA('أريد الاستفسار عن رحلات العمرة والحج');return false" class="wa-fab-btn"><i class="fab fa-whatsapp"></i></a>
+  <span class="wa-fab-label">واتساب</span>
+</div>
+
+<!-- SAVED TOAST -->
+<div class="saved-toast" id="savedToast"><i class="fas fa-check-circle"></i> تم الحفظ بنجاح!</div>
+
+<!-- ADMIN LOGIN -->
+<div class="login-screen" id="loginScreen" style="display:none">
+  <div class="login-card">
+    <div class="logo-icon-big">🕌</div>
+    <h2 class="gradient-text">لوحة الإدارة</h2>
+    <p>إيجبت دودو تراڤيل</p>
+    <div class="login-error" id="loginError">كلمة المرور غير صحيحة</div>
+    <div class="form-group" style="text-align:right;margin-bottom:14px">
+      <label style="font-size:0.85rem;color:var(--text-sec);display:block;margin-bottom:6px">كلمة المرور</label>
+      <input type="password" id="adminPwd" class="form-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkLogin()">
+    </div>
+    <button class="btn btn-gold btn-block" onclick="checkLogin()" style="padding:13px">
+      <i class="fas fa-sign-in-alt"></i> دخول
+    </button>
+    <button onclick="closeAdminLogin()" style="background:none;border:none;color:var(--text-muted);margin-top:12px;cursor:pointer;font-family:var(--font);font-size:0.85rem">إغلاق</button>
+  </div>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-header">
+    <div class="admin-title"><i class="fas fa-cog"></i> لوحة إدارة — إيجبت دودو تراڤيل</div>
+    <button class="admin-close" onclick="closeAdmin()"><i class="fas fa-times"></i> إغلاق</button>
+  </div>
+  <div class="admin-body">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="showTab('tabSite')">⚙️ الموقع</button>
+      <button class="admin-tab" onclick="showTab('tabHero')">🏠 الهيرو</button>
+      <button class="admin-tab" onclick="showTab('tabStats')">📊 الإحصائيات</button>
+      <button class="admin-tab" onclick="showTab('tabPackages')">📦 الباقات</button>
+      <button class="admin-tab" onclick="showTab('tabTesti')">⭐ التقييمات</button>
+      <button class="admin-tab" onclick="showTab('tabFaq')">❓ الأسئلة</button>
+      <button class="admin-tab" onclick="showTab('tabContact')">📞 التواصل</button>
+      <button class="admin-tab" onclick="showTab('tabTicker')">📢 الإعلانات</button>
+    </div>
+
+    <!-- SITE SETTINGS -->
+    <div class="admin-panel active" id="tabSite">
+      <div class="admin-section-title"><i class="fas fa-cog"></i> إعدادات الموقع العامة</div>
+
+      <div class="admin-card" style="margin-bottom:16px">
+        <div style="font-weight:800;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:8px"><i class="fas fa-image"></i> شعار الموقع (اللوجو)</div>
+        <div class="logo-preview-wrap">
+          <div class="logo-preview-box" id="logoPreviewBox">🕌</div>
+          <div class="logo-preview-info">
+            <strong style="color:var(--text)">الشعار الحالي</strong><br>
+            يظهر في الهيدر، الفوتر، وصفحة تسجيل الدخول<br>
+            <span style="color:var(--gold)">المقاس المثالي: 200×200 px</span>
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <label class="logo-upload-area" for="logoFileInput">
+            <i class="fas fa-cloud-upload-alt" style="font-size:1.8rem;color:var(--gold);margin-bottom:8px;display:block"></i>
+            <strong>اضغط لاختيار صورة اللوجو</strong><br>
+            <span style="font-size:0.8rem;color:var(--text-sec)">PNG أو JPG أو SVG — بحد أقصى 2MB</span>
+          </label>
+          <input type="file" id="logoFileInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="admin-save-btn" onclick="saveLogo()"><i class="fas fa-save"></i> حفظ اللوجو</button>
+          <button onclick="removeLogo()" style="background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);color:#e74c3c;padding:10px 18px;border-radius:8px;cursor:pointer;font-family:var(--font);font-weight:600;font-size:0.85rem"><i class="fas fa-trash"></i> إزالة اللوجو</button>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.78rem;margin-top:10px"><i class="fas fa-info-circle" style="color:var(--gold)"></i> اللوجو بيتحفظ في المتصفح — لو حذفت بيانات المتصفح هيرجع للافتراضي</p>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-row">
+          <div class="admin-group"><label class="admin-label">اسم الشركة (عربي)</label><input class="admin-input" id="siteName" value="إيجبت دودو تراڤيل"></div>
+          <div class="admin-group"><label class="admin-label">اسم الشركة (إنجليزي)</label><input class="admin-input" id="siteNameEn" value="Egypt Dodo Travel"></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-group"><label class="admin-label">📞 رقم الواتساب (بدون +)</label><input class="admin-input" id="siteWa" value="201093319693"></div>
+          <div class="admin-group"><label class="admin-label">📞 رقم الهاتف</label><input class="admin-input" id="sitePhone" value="01093319693"></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-group"><label class="admin-label">📧 البريد الإلكتروني</label><input class="admin-input" id="siteEmail" value="info@egyptdodotravel.com"></div>
+          <div class="admin-group"><label class="admin-label">📍 العنوان</label><input class="admin-input" id="siteAddress" value="مصر — متاح في جميع المحافظات"></div>
+        </div>
+        <div class="admin-group"><label class="admin-label">🔑 تغيير كلمة مرور الإدارة</label><input type="password" class="admin-input" id="newPwd" placeholder="اتركها فارغة للإبقاء على الحالية"></div>
+        <div class="admin-row">
+          <div class="admin-group"><label class="admin-label">🔗 فيسبوك</label><input class="admin-input" id="siteFb" value="#"></div>
+          <div class="admin-group"><label class="admin-label">🔗 انستغرام</label><input class="admin-input" id="siteIg" value="#"></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-group"><label class="admin-label">🔗 يوتيوب</label><input class="admin-input" id="siteYt" value="#"></div>
+          <div class="admin-group"><label class="admin-label">🔗 تيكتوك</label><input class="admin-input" id="siteTk" value="#"></div>
+        </div>
+        <button class="admin-save-btn" onclick="saveSiteSettings()"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="admin-panel" id="tabHero">
+      <div class="admin-section-title"><i class="fas fa-home"></i> قسم الهيرو</div>
+      <div class="admin-card">
+        <div class="admin-group"><label class="admin-label">نص الشارة الصغيرة</label><input class="admin-input" id="adminHeroBadge" value="أكثر من 5000 حاج ومعتمر وثقوا بنا"></div>
+        <div class="admin-group"><label class="admin-label">العنوان الرئيسي</label><input class="admin-input" id="adminHeroTitle" value="رحلتك الروحانية تبدأ من هنا"></div>
+        <div class="admin-group"><label class="admin-label">النص التوضيحي</label><textarea class="admin-textarea" id="adminHeroSub">نقدم لك أفضل باقات العمرة والحج بأسعار تناسب الجميع، مع فريق متخصص يرعى كل تفاصيل رحلتك من الألف إلى الياء</textarea></div>
+        <div class="admin-row">
+          <div class="admin-group"><label class="admin-label">تاريخ موسم الحج (للعد التنازلي)</label><input type="date" class="admin-input" id="adminHajjDate" value="2026-06-05"></div>
+        </div>
+        <button class="admin-save-btn" onclick="saveHero()"><i class="fas fa-save"></i> حفظ</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="admin-panel" id="tabStats">
+      <div class="admin-section-title"><i class="fas fa-chart-bar"></i> الإحصائيات</div>
+      <div id="statsAdminList"></div>
+      <button class="admin-save-btn" onclick="saveStats()"><i class="fas fa-save"></i> حفظ الإحصائيات</button>
+    </div>
+
+    <!-- PACKAGES -->
+    <div class="admin-panel" id="tabPackages">
+      <div class="admin-section-title"><i class="fas fa-suitcase"></i> الباقات والبرامج</div>
+      <div id="pkgsAdminList"></div>
+      <button class="admin-add-btn" onclick="addPkgAdmin()"><i class="fas fa-plus"></i> إضافة باقة جديدة</button>
+      <br>
+      <button class="admin-save-btn" onclick="savePackages()"><i class="fas fa-save"></i> حفظ الباقات</button>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="admin-panel" id="tabTesti">
+      <div class="admin-section-title"><i class="fas fa-star"></i> التقييمات والآراء</div>
+      <div id="testiAdminList"></div>
+      <button class="admin-add-btn" onclick="addTestiAdmin()"><i class="fas fa-plus"></i> إضافة تقييم جديد</button>
+      <br>
+      <button class="admin-save-btn" onclick="saveTestimonials()"><i class="fas fa-save"></i> حفظ التقييمات</button>
+    </div>
+
+    <!-- FAQ -->
+    <div class="admin-panel" id="tabFaq">
+      <div class="admin-section-title"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</div>
+      <div id="faqAdminList"></div>
+      <button class="admin-add-btn" onclick="addFaqAdmin()"><i class="fas fa-plus"></i> إضافة سؤال جديد</button>
+      <br>
+      <button class="admin-save-btn" onclick="saveFaq()"><i class="fas fa-save"></i> حفظ الأسئلة</button>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="admin-panel" id="tabContact">
+      <div class="admin-section-title"><i class="fas fa-address-book"></i> معلومات التواصل</div>
+      <div class="admin-card">
+        <p style="color:var(--text-sec);font-size:0.85rem;margin-bottom:16px">⚠️ معلومات التواصل تُأخذ من إعدادات الموقع — يمكنك تعديلها من تبويب "الموقع"</p>
+        <div class="admin-group"><label class="admin-label">ساعات العمل</label><input class="admin-input" id="siteHours" value="24 ساعة / 7 أيام في الأسبوع"></div>
+        <button class="admin-save-btn" onclick="saveContact()"><i class="fas fa-save"></i> حفظ</button>
+      </div>
+    </div>
+
+    <!-- TICKER -->
+    <div class="admin-panel" id="tabTicker">
+      <div class="admin-section-title"><i class="fas fa-bullhorn"></i> شريط الإعلانات المتحرك</div>
+      <div id="tickerAdminList"></div>
+      <button class="admin-add-btn" onclick="addTickerAdmin()"><i class="fas fa-plus"></i> إضافة إعلان</button>
+      <br>
+      <button class="admin-save-btn" onclick="saveTicker()"><i class="fas fa-save"></i> حفظ الإعلانات</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════
+// DATA STORE (localStorage)
+// ═══════════════════════════════════
+const STORE_KEY = 'edt_data_v2';
+const SUPABASE_URL = 'https://nicpisnvldwinyltaqoy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_hBPsWdhn5O3O56fAXH3Tig_OSq9iTIG';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const defaultData = {
+  adminPwd: 'admin123',
+  site: {
+    name:'إيجبت دودو تراڤيل', nameEn:'Egypt Dodo Travel',
+    wa:'201093319693', phone:'01093319693',
+    email:'info@egyptdodotravel.com', address:'مصر — متاح في جميع المحافظات',
+    hours:'24 ساعة / 7 أيام في الأسبوع',
+    fb:'#', ig:'#', yt:'#', tk:'#'
+  },
+  hero:{
+    badge:'أكثر من 5000 حاج ومعتمر وثقوا بنا',
+    title:'رحلتك الروحانية\nتبدأ من هنا',
+    sub:'نقدم لك أفضل باقات العمرة والحج بأسعار تناسب الجميع، مع فريق متخصص يرعى كل تفاصيل رحلتك من الألف إلى الياء',
+    hajjDate:'2026-06-05'
+  },
+  stats:[
+    {icon:'👥', num:5000, suffix:'+', label:'حاج ومعتمر'},
+    {icon:'✈️', num:200, suffix:'+', label:'رحلة ناجحة'},
+    {icon:'⭐', num:99, suffix:'%', label:'نسبة رضا العملاء'},
+    {icon:'🏆', num:12, suffix:'', label:'سنة خبرة'},
+    {icon:'🕌', num:4, suffix:'', label:'باقات متميزة'}
+  ],
+  packages:[
+    {id:1, icon:'✈️', name:'عمرة الاقتصادية', stars:'★★★', price:'8,500', currency:'ج.م', featured:false,
+     features:['فندق 3 نجوم قريب من الحرم','تذاكر طيران ذهاب وإياب','مواصلات مريحة وآمنة','وجبتان يومياً','مرشد سياحي متخصص','تسهيل إجراءات التأشيرة']},
+    {id:2, icon:'💎', name:'عمرة البريميوم', stars:'★★★★', price:'18,000', currency:'ج.م', featured:true,
+     features:['فندق 4 نجوم بالقرب من الحرم','طيران بزنس كلاس','سيارة خاصة 24/7','ثلاث وجبات يومياً','خدمة VIP كاملة','هدايا ترحيبية مميزة']},
+    {id:3, icon:'🌙', name:'عمرة رمضان', stars:'★★★★★', price:'22,000', currency:'ج.م', featured:false,
+     features:['فندق 5 نجوم فاخر','إفطار وسحور في الحرم','درجة رجال الأعمال','خدمة خاصة على مدار الساعة','جلسات دعوية وتعليمية','تصوير احترافي']},
+    {id:4, icon:'🕋', name:'رحلة الحج', stars:'★★★★★', price:'45,000', currency:'ج.م', featured:false,
+     features:['فندق فاخر 5 نجوم','طيران ودرجة عالية','تأمين طبي شامل','طبيب مرافق طوال الرحلة','متابعة كاملة لجميع المشاعر','شهادة وإهداء تذكاري']}
+  ],
+  testimonials:[
+    {name:'أحمد محمد السيد', initials:'أم', stars:5, text:'تجربة رائعة لا تُنسى والحمد لله. الخدمة كانت ممتازة والفريق محترف جداً. سأحجز معكم مرة أخرى إن شاء الله.', trip:'عمرة البريميوم — يناير 2025'},
+    {name:'فاطمة حسن النور', initials:'فح', stars:5, text:'أفضل شركة سياحة تعاملت معها. الترتيبات كانت مثالية والمشايخ المرافقون من خيرة العلماء. شكراً إيجبت دودو!', trip:'رحلة الحج — يونيو 2024'},
+    {name:'محمود عبد الرحمن', initials:'مع', stars:5, text:'رحلة عمرة رمضان كانت من أجمل تجارب حياتي. الجو الإيماني والخدمة الراقية كل شيء كان فوق التوقعات.', trip:'عمرة رمضان — مارس 2024'},
+    {name:'سارة خالد إبراهيم', initials:'سك', stars:5, text:'كنت خايفة من السفر لأول مرة بدون أهلي لكن مع إيجبت دودو حسيت بالأمان من أول لحظة.', trip:'عمرة الاقتصادية — فبراير 2025'},
+    {name:'عمر إبراهيم طه', initials:'عإ', stars:4, text:'خدمة ممتازة وأسعار معقولة مقارنة بالشركات الأخرى. الفندق كان قريب من الحرم وكان ذلك أهم شيء لنا كعائلة.', trip:'باقة العائلة — ديسمبر 2024'},
+    {name:'نرمين محمد علي', initials:'نم', stars:5, text:'حجزت لوالديّ رحلة الحج وكان أسعد يوم في حياتي حين رأيت فرحتهم. شكراً على هذه الرعاية الاستثنائية.', trip:'رحلة الحج — مايو 2024'}
+  ],
+  faq:[
+    {q:'ما هي المستندات المطلوبة للعمرة؟', a:'جواز سفر ساري المفعول (لمدة 6 أشهر على الأقل)، صورة شخصية خلفية بيضاء. للمرأة أقل من 45 سنة يلزم وجود محرم. نتولى إجراءات التأشيرة بالكامل نيابة عنك.'},
+    {q:'كم الوقت المطلوب لتجهيز الأوراق؟', a:'عادةً يستغرق تجهيز الأوراق والتأشيرة من 7 إلى 14 يوم عمل. ننصح بالتقديم مبكراً خاصةً في مواسم الذروة.'},
+    {q:'هل يمكن التقسيط في الدفع؟', a:'نعم! نوفر نظام تقسيط مريح يبدأ من 20% مقدم حجز، والباقي على أقساط حتى موعد السفر. تواصل معنا للتفاصيل.'},
+    {q:'ماذا يحدث إذا احتجت مساعدة أثناء الرحلة؟', a:'فريقنا متواجد معك طوال الرحلة 24/7. لدينا خط دعم طارئ يعمل على مدار الساعة عبر الواتساب أو الهاتف المباشر.'},
+    {q:'هل الأسعار شاملة لجميع الخدمات؟', a:'نعم، أسعارنا شفافة وشاملة للطيران والفندق والمواصلات والمرشد والوجبات حسب كل باقة. لا رسوم مخفية.'},
+    {q:'هل هناك خصومات للمجموعات؟', a:'بالطبع! خصم 10% للمجموعات من 3 أفراد فأكثر. للمجموعات الكبيرة (+10 أفراد) اتصل بنا لعروض مخصصة.'}
+  ],
+  ticker:['🕌 باقات الحج 2026 متاحة الآن — احجز مكانك قبل نفاد الأماكن','✈️ خصم 10% للمجموعات من 3 أفراد فأكثر','💳 نظام تقسيط مريح يبدأ من 20% مقدم','📞 تواصل معنا الآن عبر واتساب','⭐ أكثر من 5000 حاج ومعتمر وثقوا بنا']
+};
+
+function loadData(){
+  try{
+    const saved = localStorage.getItem(STORE_KEY);
+    if(saved){
+      const parsed = JSON.parse(saved);
+      const base = JSON.parse(JSON.stringify(defaultData));
+      if(parsed.adminPwd)      base.adminPwd      = parsed.adminPwd;
+      if(parsed.site)          base.site          = Object.assign({}, defaultData.site, parsed.site);
+      if(parsed.hero)          base.hero          = Object.assign({}, defaultData.hero, parsed.hero);
+      if(parsed.stats)         base.stats         = parsed.stats;
+      if(parsed.packages)      base.packages      = parsed.packages;
+      if(parsed.testimonials)  base.testimonials  = parsed.testimonials;
+      if(parsed.faq)           base.faq           = parsed.faq;
+      if(parsed.ticker)        base.ticker        = parsed.ticker;
+      return base;
+    }
+  }catch(e){ console.error('loadData error:', e); }
+  return JSON.parse(JSON.stringify(defaultData));
+}
+
+function saveData(data){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+  }catch(e){ console.error('saveData error:', e); }
+}
+
+
+let DATA = loadDataLocal(); // fast local load
+let pendingLogoBase64 = null;
+
+// ═══════════════════════════════════
+// LOGO FUNCTIONS
+// ═══════════════════════════════════
+function handleLogoUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  if(file.size > 2*1024*1024){ alert('حجم الصورة أكبر من 2MB — اختار صورة أصغر'); return; }
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    pendingLogoBase64 = ev.target.result;
+    const box = document.getElementById('logoPreviewBox');
+    box.innerHTML = `<img src="${pendingLogoBase64}" alt="logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function saveLogo(){
+  if(!pendingLogoBase64){ showToast('تم الحفظ'); return; }
+  DATA.site.logo = pendingLogoBase64;
+  const ok = await saveData(DATA);
+  applyLogo();
+  pendingLogoBase64 = null;
+  if(ok) showToast('تم حفظ اللوجو!');
+}
+
+async function removeLogo(){
+  DATA.site.logo = null;
+  pendingLogoBase64 = null;
+  const ok = await saveData(DATA);
+  applyLogo();
+  const box = document.getElementById('logoPreviewBox');
+  if(box) box.innerHTML = '🕌';
+  if(ok) showToast('تم إزالة اللوجو');
+}
+
+function applyLogo(){
+  const logo = DATA.site.logo;
+  const logoIcons = document.querySelectorAll('.logo-icon');
+  const bigIcon = document.querySelector('.logo-icon-big');
+  logoIcons.forEach(el=>{
+    if(logo) el.innerHTML = `<img src="${logo}" alt="logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`;
+    else el.innerHTML = '🕌';
+  });
+  if(bigIcon){
+    bigIcon.innerHTML = logo ? `<img src="${logo}" alt="logo" style="width:60px;height:60px;object-fit:cover;border-radius:12px">` : '🕌';
+    bigIcon.style.fontSize = logo ? '0' : '3rem';
+  }
+}
+
+function loadLogoPreview(){
+  const logo = DATA.site.logo;
+  const box = document.getElementById('logoPreviewBox');
+  if(box && logo) box.innerHTML = `<img src="${logo}" alt="logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`;
+}
+
+// ═══════════════════════════════════
+// STARS BACKGROUND
+// ═══════════════════════════════════
+function createStars(){
+  const container = document.getElementById('starsBg');
+  for(let i=0;i<80;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2+1;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s`;
+    container.appendChild(s);
+  }
+}
+
+// ═══════════════════════════════════
+// RENDER FUNCTIONS
+// ═══════════════════════════════════
+function renderAll(){
+  applyLogo();
+  applySiteSettings();
+  renderHero();
+  renderStats();
+  renderPackages();
+  renderTestimonials();
+  renderFaq();
+  renderContact();
+  renderTicker();
+  startCountdown();
+}
+
+function applySiteSettings(){
+  const s = DATA.site;
+  document.querySelectorAll('.site-phone').forEach(el=>el.textContent=s.phone);
+  document.querySelectorAll('.site-email').forEach(el=>el.textContent=s.email);
+  document.querySelectorAll('.site-address').forEach(el=>el.textContent=s.address);
+  document.querySelectorAll('.site-hours').forEach(el=>el.textContent=s.hours);
+  const waLinks = document.querySelectorAll('[data-wa]');
+  waLinks.forEach(el=>el.href=`https://wa.me/${s.wa}`);
+  const footerContact = document.getElementById('footerContact');
+  if(footerContact) footerContact.innerHTML = `<h3>تواصل معنا</h3>
+    <a href="https://wa.me/${s.wa}" target="_blank"><i class="fab fa-whatsapp" style="color:#25d366"></i> ${s.phone}</a>
+    <a href="mailto:${s.email}"><i class="fas fa-envelope"></i> ${s.email}</a>
+    <a href="#"><i class="fas fa-map-marker-alt"></i> ${s.address}</a>
+    <a href="#"><i class="fas fa-clock"></i> ${s.hours}</a>`;
+  const fwa=document.getElementById('footerWa'); if(fwa) fwa.href=`https://wa.me/${s.wa}`;
+  const ffb=document.getElementById('footerFb'); if(ffb) ffb.href=s.fb;
+  const fig=document.getElementById('footerIg'); if(fig) fig.href=s.ig;
+  const fyt=document.getElementById('footerYt'); if(fyt) fyt.href=s.yt;
+  const ftk=document.getElementById('footerTk'); if(ftk) ftk.href=s.tk;
+}
+
+function renderHero(){
+  const h = DATA.hero;
+  document.getElementById('heroBadge').textContent = h.badge;
+  document.getElementById('heroTitle').innerHTML = h.title.replace('\n','<br>');
+  document.getElementById('heroSub').textContent = h.sub;
+}
+
+function renderStats(){
+  const grid = document.getElementById('statsGrid');
+  grid.innerHTML = DATA.stats.map(s=>`
+    <div class="stat-card reveal">
+      <span class="stat-icon">${s.icon}</span>
+      <span class="stat-number counter" data-target="${s.num}" data-suffix="${s.suffix}">0${s.suffix}</span>
+      <span class="stat-label">${s.label}</span>
+    </div>`).join('');
+  initCounters();
+  initReveal();
+}
+
+function renderPackages(){
+  const grid = document.getElementById('packagesContainer');
+  const sel = document.getElementById('bPackage');
+  sel.innerHTML = '<option value="">-- اختر البرنامج --</option>';
+  grid.innerHTML = DATA.packages.map(p=>`
+    <div class="pkg-card ${p.featured?'featured':''} reveal">
+      ${p.featured?'<span class="pkg-badge">الأكثر طلباً</span>':''}
+      <span class="pkg-icon">${p.icon}</span>
+      <div class="pkg-name">${p.name}</div>
+      <div class="pkg-stars">${p.stars}</div>
+      <span class="pkg-price">${p.price} <span>${p.currency}</span></span>
+      <ul class="pkg-features">
+        ${p.features.map(f=>`<li><i class="fas fa-check" style="color:var(--gold)"></i> ${f}</li>`).join('')}
+      </ul>
+      <div class="pkg-actions">
+        <button class="btn btn-gold btn-block" onclick="bookPkg('${p.name}')">
+          <i class="fas fa-calendar-check"></i> احجز الآن
+        </button>
+        <button class="btn btn-green btn-block btn-sm" onclick="openWA('أريد الاستفسار عن باقة ${p.name}')">
+          <i class="fab fa-whatsapp"></i> استفسر عبر واتساب
+        </button>
+      </div>
+    </div>`).join('');
+  DATA.packages.forEach(p=>{
+    const opt = document.createElement('option');
+    opt.value = p.name; opt.textContent = `${p.icon} ${p.name} — ${p.price} ${p.currency}`;
+    sel.appendChild(opt);
+  });
+  initReveal();
+}
+
+function renderTestimonials(){
+  const grid = document.getElementById('testiGrid');
+  grid.innerHTML = DATA.testimonials.map(t=>`
+    <div class="testi-card reveal">
+      <div class="stars">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div>
+      <p class="testi-text">${t.text}</p>
+      <div class="testi-author">
+        <div class="author-avatar">${t.initials}</div>
+        <div>
+          <div class="author-name">${t.name}</div>
+          <div class="author-trip">${t.trip}</div>
+        </div>
+      </div>
+    </div>`).join('');
+  initReveal();
+}
+
+function renderFaq(){
+  const list = document.getElementById('faqList');
+  list.innerHTML = DATA.faq.map((f,i)=>`
+    <div class="faq-item reveal" id="faq${i}">
+      <div class="faq-q" onclick="toggleFaq(${i})">
+        <span>${f.q}</span><i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+    </div>`).join('');
+  initReveal();
+}
+
+function renderContact(){
+  const s = DATA.site;
+  const grid = document.getElementById('contactGrid');
+  grid.innerHTML = `
+    <div class="contact-card reveal" onclick="openWA('أريد الاستفسار')">
+      <div class="cc-icon"><i class="fab fa-whatsapp" style="color:#25d366"></i></div>
+      <h3>واتساب (الأسرع)</h3><div class="val">${s.phone}</div>
+    </div>
+    <div class="contact-card reveal" onclick="window.location='tel:${s.phone}'">
+      <div class="cc-icon"><i class="fas fa-phone"></i></div>
+      <h3>هاتف مباشر</h3><div class="val">${s.phone}</div>
+    </div>
+    <div class="contact-card reveal" onclick="window.location='mailto:${s.email}'">
+      <div class="cc-icon"><i class="fas fa-envelope"></i></div>
+      <h3>البريد الإلكتروني</h3><div class="val">${s.email}</div>
+    </div>
+    <div class="contact-card reveal">
+      <div class="cc-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <h3>العنوان</h3><div class="val">${s.address}</div>
+    </div>
+    <div class="contact-card reveal">
+      <div class="cc-icon"><i class="fas fa-clock"></i></div>
+      <h3>ساعات العمل</h3><div class="val">${s.hours}</div>
+    </div>
+    <div class="contact-card reveal" onclick="openWA('أريد الاستفسار عن رحلات العمرة والحج')">
+      <div class="cc-icon"><i class="fas fa-comment-dots" style="color:var(--gold)"></i></div>
+      <h3>ابدأ محادثة</h3><div class="val" style="color:#25d366">اضغط للتواصل الفوري</div>
+    </div>`;
+  initReveal();
+}
+
+function renderTicker(){
+  const inner = document.getElementById('tickerInner');
+  const items = [...DATA.ticker, ...DATA.ticker];
+  inner.innerHTML = items.map(t=>`<span><i class="fas fa-circle" style="font-size:0.4rem"></i> ${t}</span>`).join('');
+}
+
+// ═══════════════════════════════════
+// COUNTDOWN
+// ═══════════════════════════════════
+function startCountdown(){
+  function update(){
+    const target = new Date(DATA.hero.hajjDate + 'T00:00:00').getTime();
+    const now = Date.now();
+    const diff = target - now;
+    if(diff <= 0){ document.querySelector('.countdown-bar').style.display='none'; return; }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('cdDays').textContent = String(d).padStart(2,'0');
+    document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cdMins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cdSecs').textContent = String(s).padStart(2,'0');
+  }
+  update(); setInterval(update, 1000);
+}
+
+// ═══════════════════════════════════
+// COUNTERS
+// ═══════════════════════════════════
+function initCounters(){
+  document.querySelectorAll('.counter').forEach(el=>{
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(()=>{
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + suffix;
+      if(current >= target) clearInterval(timer);
+    }, 30);
+  });
+}
+
+// ═══════════════════════════════════
+// REVEAL
+// ═══════════════════════════════════
+function initReveal(){
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));
+}
+
+// ═══════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════
+function toggleMenu(){
+  const nav = document.getElementById('mobileNav');
+  const btn = document.getElementById('menuBtn');
+  nav.classList.toggle('open');
+  btn.innerHTML = nav.classList.contains('open') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+}
+function closeMenu(){ document.getElementById('mobileNav').classList.remove('open'); document.getElementById('menuBtn').innerHTML='<i class="fas fa-bars"></i>'; }
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ═══════════════════════════════════
+// WHATSAPP
+// ═══════════════════════════════════
+function openWA(msg){ window.open(`https://wa.me/${DATA.site.wa}?text=${encodeURIComponent(msg)}`, '_blank'); }
+function bookPkg(name){ document.getElementById('bPackage').value=name; document.getElementById('booking').scrollIntoView({behavior:'smooth'}); }
+
+// ═══════════════════════════════════
+// CALCULATOR
+// ═══════════════════════════════════
+function calcCost(){
+  const base = parseInt(document.getElementById('calcPackage').value) || 8500;
+  const people = parseInt(document.getElementById('calcPeople').value) || 1;
+  const days = parseInt(document.getElementById('calcDays').value) || 14;
+  const perDay = base / 14;
+  const total = Math.round(perDay * days * people);
+  document.getElementById('calcPrice').textContent = total.toLocaleString('ar-EG') + ' ج.م';
+  document.getElementById('calcDetail').textContent = `${people} فرد × ${days} يوم`;
+}
+calcCost();
+
+// ═══════════════════════════════════
+// FAQ
+// ═══════════════════════════════════
+function toggleFaq(i){
+  const item = document.getElementById(`faq${i}`);
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el=>el.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// ═══════════════════════════════════
+// BOOKING FORM
+// ═══════════════════════════════════
+function submitBooking(){
+  const name = document.getElementById('bName').value.trim();
+  const phone = document.getElementById('bPhone').value.trim();
+  const pkg = document.getElementById('bPackage').value;
+  const alert = document.getElementById('bookingAlert');
+  alert.className='alert'; alert.style.display='none';
+  if(!name || !phone || !pkg){
+    alert.className='alert error'; alert.textContent='يرجى ملء الحقول المطلوبة (الاسم، الهاتف، البرنامج)';
+    return;
+  }
+  const people = document.getElementById('bPeople').value;
+  const date = document.getElementById('bDate').value;
+  const notes = document.getElementById('bNotes').value;
+  const msg = `🕌 طلب حجز جديد\nالاسم: ${name}\nالهاتف: ${phone}\nالبرنامج: ${pkg}\nعدد الأفراد: ${people}\nتاريخ السفر: ${date||'غير محدد'}\nملاحظات: ${notes||'لا يوجد'}`;
+  openWA(msg);
+  alert.className='alert success'; alert.textContent='✅ تم إرسال طلبك! سيتم تحويلك لواتساب لتأكيد الحجز';
+}
+
+// ═══════════════════════════════════
+// GALLERY
+// ═══════════════════════════════════
+function searchPhotos(){
+  const phone = document.getElementById('photoPhone').value.trim();
+  const name = document.getElementById('photoName').value.trim();
+  const alert = document.getElementById('photoAlert');
+  if(!phone && !name){ alert.className='alert error'; alert.textContent='يرجى إدخال رقم الهاتف أو الاسم'; return; }
+  alert.className='alert'; alert.style.display='none';
+  document.getElementById('photoResults').innerHTML = `
+    <div style="text-align:center;padding:40px;color:var(--text-sec);grid-column:1/-1">
+      <i class="fas fa-info-circle" style="color:var(--gold);font-size:2rem;margin-bottom:12px;display:block"></i>
+      لم يتم العثور على صور — يرجى التواصل معنا لرفع صور رحلتك
+      <br><br>
+      <button class="btn btn-green btn-sm" onclick="openWA('أريد رفع صور رحلتي — ${name||phone}')">
+        <i class="fab fa-whatsapp"></i> تواصل معنا لرفع صورك
+      </button>
+    </div>`;
+}
+
+// ═══════════════════════════════════
+// ADMIN LOGIN
+// ═══════════════════════════════════
+function openAdminLogin(){ document.getElementById('loginScreen').style.display='flex'; document.getElementById('loginError').style.display='none'; }
+function closeAdminLogin(){ document.getElementById('loginScreen').style.display='none'; }
+function checkLogin(){
+  const pwd = document.getElementById('adminPwd').value;
+  if(pwd === DATA.adminPwd){
+    closeAdminLogin();
+    openAdmin();
+  } else {
+    document.getElementById('loginError').style.display='block';
+  }
+}
+function openAdmin(){
+  loadAdminPanels();
+  document.getElementById('adminOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAdmin(){
+  document.getElementById('adminOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function showTab(id){
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+function showToast(msg){
+  const t=document.getElementById('savedToast');
+  t.innerHTML = '<i class="fas fa-check-circle"></i> ' + (msg||'تم الحفظ بنجاح!');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// Test localStorage on load
+(function(){
+  try{
+    localStorage.setItem('_test','1');
+    localStorage.removeItem('_test');
+  }catch(e){
+    console.warn('localStorage not available:', e);
+  }
+})();
+
+// ═══════════════════════════════════
+// ADMIN LOAD PANELS
+// ═══════════════════════════════════
+function loadAdminPanels(){
+  loadLogoPreview();
+  const s = DATA.site, h = DATA.hero;
+  document.getElementById('siteName').value = s.name;
+  document.getElementById('siteNameEn').value = s.nameEn;
+  document.getElementById('siteWa').value = s.wa;
+  document.getElementById('sitePhone').value = s.phone;
+  document.getElementById('siteEmail').value = s.email;
+  document.getElementById('siteAddress').value = s.address;
+  document.getElementById('siteFb').value = s.fb;
+  document.getElementById('siteIg').value = s.ig;
+  document.getElementById('siteYt').value = s.yt;
+  document.getElementById('siteTk').value = s.tk;
+  document.getElementById('siteHours').value = s.hours;
+  document.getElementById('adminHeroBadge').value = h.badge;
+  document.getElementById('adminHeroTitle').value = h.title;
+  document.getElementById('adminHeroSub').value = h.sub;
+  document.getElementById('adminHajjDate').value = h.hajjDate;
+  loadStatsAdmin();
+  loadPkgsAdmin();
+  loadTestiAdmin();
+  loadFaqAdmin();
+  loadTickerAdmin();
+}
+
+async function saveSiteSettings(){
+  const pwd = document.getElementById('newPwd').value;
+  DATA.site = {
+    name: document.getElementById('siteName').value,
+    nameEn: document.getElementById('siteNameEn').value,
+    wa: document.getElementById('siteWa').value,
+    phone: document.getElementById('sitePhone').value,
+    email: document.getElementById('siteEmail').value,
+    address: document.getElementById('siteAddress').value,
+    hours: document.getElementById('siteHours').value,
+    fb: document.getElementById('siteFb').value,
+    ig: document.getElementById('siteIg').value,
+    yt: document.getElementById('siteYt').value,
+    tk: document.getElementById('siteTk').value
+  };
+  if(pwd) DATA.adminPwd = pwd;
+  const ok = await saveData(DATA); applySiteSettings(); if(ok) showToast();
+}
+
+async function saveHero(){
+  DATA.hero = {
+    badge: document.getElementById('adminHeroBadge').value,
+    title: document.getElementById('adminHeroTitle').value,
+    sub: document.getElementById('adminHeroSub').value,
+    hajjDate: document.getElementById('adminHajjDate').value
+  };
+  const ok = await saveData(DATA); renderHero(); startCountdown(); if(ok) showToast();
+}
+
+// STATS
+function loadStatsAdmin(){
+  document.getElementById('statsAdminList').innerHTML = DATA.stats.map((s,i)=>`
+    <div class="admin-card">
+      <div class="admin-row">
+        <div class="admin-group"><label class="admin-label">الأيقونة (emoji)</label><input class="admin-input stat-icon-${i}" value="${s.icon}"></div>
+        <div class="admin-group"><label class="admin-label">الرقم</label><input type="number" class="admin-input stat-num-${i}" value="${s.num}"></div>
+      </div>
+      <div class="admin-row">
+        <div class="admin-group"><label class="admin-label">اللاحقة (+, %, ...)</label><input class="admin-input stat-suf-${i}" value="${s.suffix}"></div>
+        <div class="admin-group"><label class="admin-label">التسمية</label><input class="admin-input stat-lbl-${i}" value="${s.label}"></div>
+      </div>
+    </div>`).join('');
+}
+async function saveStats(){
+  DATA.stats = DATA.stats.map((_,i)=>({
+    icon: document.querySelector(`.stat-icon-${i}`).value,
+    num: parseInt(document.querySelector(`.stat-num-${i}`).value)||0,
+    suffix: document.querySelector(`.stat-suf-${i}`).value,
+    label: document.querySelector(`.stat-lbl-${i}`).value
+  }));
+  const ok = await saveData(DATA); renderStats(); if(ok) showToast();
+}
+
+// PACKAGES
+function loadPkgsAdmin(){
+  document.getElementById('pkgsAdminList').innerHTML = DATA.packages.map((p,i)=>`
+    <div class="pkg-admin-item">
+      <button class="remove-btn" onclick="removePkg(${i})"><i class="fas fa-trash"></i></button>
+      <div class="admin-row">
+        <div class="admin-group"><label class="admin-label">الأيقونة</label><input class="admin-input pkg-icon-${i}" value="${p.icon}"></div>
+        <div class="admin-group"><label class="admin-label">اسم الباقة</label><input class="admin-input pkg-name-${i}" value="${p.name}"></div>
+      </div>
+      <div class="admin-row">
+        <div class="admin-group"><label class="admin-label">السعر (أرقام فقط)</label><input class="admin-input pkg-price-${i}" value="${p.price}"></div>
+        <div class="admin-group"><label class="admin-label">العملة</label><input class="admin-input pkg-cur-${i}" value="${p.currency}"></div>
+      </div>
+      <div class="admin-row">
+        <div class="admin-group"><label class="admin-label">النجوم (★★★)</label><input class="admin-input pkg-stars-${i}" value="${p.stars}"></div>
+        <div class="admin-group"><label class="admin-label">مميزة؟</label>
+          <select class="admin-select pkg-feat-${i}">
+            <option value="0" ${!p.featured?'selected':''}>لا</option>
+            <option value="1" ${p.featured?'selected':''}>نعم</option>
+          </select>
+        </div>
+      </div>
+      <div class="admin-group"><label class="admin-label">المميزات (كل ميزة في سطر)</label>
+        <textarea class="admin-textarea pkg-feats-${i}" rows="5">${p.features.join('\n')}</textarea>
+      </div>
+    </div>`).join('');
+}
+function addPkgAdmin(){
+  DATA.packages.push({id:Date.now(),icon:'🕌',name:'باقة جديدة',stars:'★★★',price:'10,000',currency:'ج.م',featured:false,features:['ميزة 1','ميزة 2']});
+  loadPkgsAdmin();
+}
+function removePkg(i){ DATA.packages.splice(i,1); loadPkgsAdmin(); }
+async function savePackages(){
+  DATA.packages = DATA.packages.map((_,i)=>({
+    id: DATA.packages[i].id,
+    icon: document.querySelector(`.pkg-icon-${i}`).value,
+    name: document.querySelector(`.pkg-name-${i}`).value,
+    stars: document.querySelector(`.pkg-stars-${i}`).value,
+    price: document.querySelector(`.pkg-price-${i}`).value,
+    currency: document.querySelector(`.pkg-cur-${i}`).value,
+    featured: document.querySelector(`.pkg-feat-${i}`).value==='1',
+    features: document.querySelector(`.pkg-feats-${i}`).value.split('\n').filter(f=>f.trim())
+  }));
+  const ok = await saveData(DATA); renderPackages(); if(ok) showToast();
+}
+
+// TESTIMONIALS
+function loadTestiAdmin(){
+  document.getElementById('testiAdminList').innerHTML = DATA.testimonials.map((t,i)=>`
+    <div class="admin-card" style="position:relative">
+      <button class="remove-btn" onclick="removeTesti(${i})"><i class="fas fa-trash"></i></button>
+      <div class="admin-row">
+        <div class="admin-group"><label class="admin-label">الاسم</label><input class="admin-input ti-name-${i}" value="${t.name}"></div>
+        <div class="admin-group"><label class="admin-label">الحروف الأولى (للأفاتار)</label><input class="admin-input ti-init-${i}" value="${t.initials}"></div>
+      </div>
+      <div class="admin-row">
+        <div class="admin-group"><label class="admin-label">النجوم (1-5)</label>
+          <select class="admin-select ti-stars-${i}">
+            ${[5,4,3,2,1].map(n=>`<option value="${n}" ${t.stars===n?'selected':''}>${n} نجوم</option>`).join('')}
+          </select>
+        </div>
+        <div class="admin-group"><label class="admin-label">تفاصيل الرحلة</label><input class="admin-input ti-trip-${i}" value="${t.trip}"></div>
+      </div>
+      <div class="admin-group"><label class="admin-label">نص التقييم</label><textarea class="admin-textarea ti-text-${i}">${t.text}</textarea></div>
+    </div>`).join('');
+}
+function addTestiAdmin(){ DATA.testimonials.push({name:'اسم العميل',initials:'ا ع',stars:5,text:'نص التقييم هنا',trip:'اسم الباقة — التاريخ'}); loadTestiAdmin(); }
+function removeTesti(i){ DATA.testimonials.splice(i,1); loadTestiAdmin(); }
+async function saveTestimonials(){
+  DATA.testimonials = DATA.testimonials.map((_,i)=>({
+    name: document.querySelector(`.ti-name-${i}`).value,
+    initials: document.querySelector(`.ti-init-${i}`).value,
+    stars: parseInt(document.querySelector(`.ti-stars-${i}`).value),
+    trip: document.querySelector(`.ti-trip-${i}`).value,
+    text: document.querySelector(`.ti-text-${i}`).value
+  }));
+  const ok = await saveData(DATA); renderTestimonials(); if(ok) showToast();
+}
+
+// FAQ
+function loadFaqAdmin(){
+  document.getElementById('faqAdminList').innerHTML = DATA.faq.map((f,i)=>`
+    <div class="admin-card" style="position:relative">
+      <button class="remove-btn" onclick="removeFaq(${i})"><i class="fas fa-trash"></i></button>
+      <div class="admin-group"><label class="admin-label">السؤال</label><input class="admin-input fq-q-${i}" value="${f.q}"></div>
+      <div class="admin-group"><label class="admin-label">الجواب</label><textarea class="admin-textarea fq-a-${i}">${f.a}</textarea></div>
+    </div>`).join('');
+}
+function addFaqAdmin(){ DATA.faq.push({q:'سؤال جديد؟',a:'الجواب هنا'}); loadFaqAdmin(); }
+function removeFaq(i){ DATA.faq.splice(i,1); loadFaqAdmin(); }
+async function saveFaq(){
+  DATA.faq = DATA.faq.map((_,i)=>({
+    q: document.querySelector(`.fq-q-${i}`).value,
+    a: document.querySelector(`.fq-a-${i}`).value
+  }));
+  const ok = await saveData(DATA); renderFaq(); if(ok) showToast();
+}
+
+// CONTACT
+async function saveContact(){
+  DATA.site.hours = document.getElementById('siteHours').value;
+  const ok = await saveData(DATA); renderContact(); if(ok) showToast();
+}
+
+// TICKER
+function loadTickerAdmin(){
+  document.getElementById('tickerAdminList').innerHTML = DATA.ticker.map((t,i)=>`
+    <div class="admin-card" style="display:flex;gap:10px;align-items:center;padding:12px 16px">
+      <input class="admin-input tick-${i}" value="${t}" style="flex:1">
+      <button onclick="removeTicker(${i})" style="background:rgba(231,76,60,0.15);border:1px solid rgba(231,76,60,0.3);color:#e74c3c;padding:8px 12px;border-radius:6px;cursor:pointer"><i class="fas fa-trash"></i></button>
+    </div>`).join('');
+}
+function addTickerAdmin(){ DATA.ticker.push('نص إعلان جديد هنا'); loadTickerAdmin(); }
+function removeTicker(i){ DATA.ticker.splice(i,1); loadTickerAdmin(); }
+async function saveTicker(){
+  DATA.ticker = DATA.ticker.map((_,i)=>document.querySelector(`.tick-${i}`).value).filter(t=>t.trim());
+  const ok = await saveData(DATA); renderTicker(); if(ok) showToast();
+}
+
+// ═══════════════════════════════════
+// HEADER SCROLL HIGHLIGHT
+// ═══════════════════════════════════
+const sections = ['home','packages','booking','calculator','gallery','reviews','faq','contact'];
+window.addEventListener('scroll',()=>{
+  const scrollY = window.scrollY + 100;
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && scrollY >= el.offsetTop && scrollY < el.offsetTop + el.offsetHeight){
+      document.querySelectorAll('nav a').forEach(a=>a.style.color='');
+      const activeLink = document.querySelector(`nav a[href="#${id}"]`);
+      if(activeLink) activeLink.style.color='var(--gold)';
+    }
+  });
+});
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+document.addEventListener('DOMContentLoaded', async ()=>{
+  createStars();
+  renderAll();   // render instantly from localStorage
+  initReveal();
+
+  // Fetch latest from Supabase and re-render
+  const remote = await loadDataRemote();
+  DATA = remote || DATA; // use remote if available, else keep local
+  renderAll();
+  initReveal();
+});
+</script>
+</body>
+</html>
